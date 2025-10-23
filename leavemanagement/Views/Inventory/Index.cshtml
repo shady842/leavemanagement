@@ -1,0 +1,46 @@
+@model InventoryIndexViewModel
+@{
+    ViewData["Title"] = "Inventory";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">Inventory Overview</h1>
+        <p class="text-muted mb-0">Monitor stock levels and prioritize replenishment.</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-action="PurchaseOrders">View purchase orders</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Unit</th>
+                        <th class="text-end">On Hand</th>
+                        <th class="text-end">Reorder Point</th>
+                        <th class="text-end">Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        var statusClass = item.IsLowStock ? "badge bg-danger" : "badge bg-success";
+                        var statusText = item.IsLowStock ? "Reorder" : "Healthy";
+                        <tr class="@(item.IsLowStock ? "table-warning" : string.Empty)">
+                            <td>@item.Name</td>
+                            <td>@item.Unit</td>
+                            <td class="text-end">@item.QuantityOnHand</td>
+                            <td class="text-end">@item.ReorderLevel</td>
+                            <td class="text-end">@item.CostPrice.ToString("C")</td>
+                            <td><span class="@statusClass">@statusText</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,8 +1,56 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Restaurant POS";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h1 class="display-5">Restaurant Point of Sale</h1>
+                <p class="lead">Run front-of-house, kitchen, and back-office operations from a single web application.</p>
+                <p class="mb-0">Use the navigation below to explore the core modules:</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">POS Dashboard</h5>
+                        <p class="card-text">Monitor open orders, sales, and accounting health from a real-time control panel.</p>
+                        <a class="btn btn-primary" asp-controller="Pos" asp-action="Index">Open dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Inventory</h5>
+                        <p class="card-text">Track stock levels, recipe costs, and supplier purchase orders with proactive alerts.</p>
+                        <a class="btn btn-success" asp-controller="Inventory" asp-action="Index">Manage inventory</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Accounting</h5>
+                        <p class="card-text">Review account balances, journal entries, and profit insights for daily closeout.</p>
+                        <a class="btn btn-warning" asp-controller="Accounting" asp-action="Index">Review accounting</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">Why this matters</div>
+            <div class="card-body">
+                <ul class="mb-0">
+                    <li>Centralized recipe management ties menu engineering to ingredient costs.</li>
+                    <li>Integrated purchasing keeps storerooms stocked and reduces waste.</li>
+                    <li>Sales, payments, and ledger entries stay synchronized for smoother closeouts.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
